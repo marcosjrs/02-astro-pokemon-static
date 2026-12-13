@@ -1,8 +1,25 @@
 ---
+import type { PokemoListResponse } from "../interfaces/pokemon-list.response";
 import MainLayout from "../layouts/MainLayout.astro";
+
+const pokemonApiUrl = "https://pokeapi.co/api/v2/pokemon";
+const resp = await fetch(pokemonApiUrl);
+const pokemonData = (await resp.json()) as PokemoListResponse;
+
 const title = "Pokemon Static | Home";
 ---
 
 <MainLayout title={title}>
-	<h1 class="text-3xl">Astro</h1>
+	<h1 class="text-3xl">Lista de Pokémon</h1>
+	<hr />
+
+	<section
+		aria-label="Listado de Pokémons"
+	>
+		<ul>
+			{pokemonData.results.map((pokemon) => (
+				<li>{pokemon.name}</li>
+			))}
+		</ul>
+	</section>
 </MainLayout>
