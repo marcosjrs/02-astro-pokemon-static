@@ -9,8 +9,9 @@ const baseUrl = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprite
 const id = url.split("/").at(-2)!;
 const imageUrl = `${baseUrl}${id}.png`;
 ---
-
-<a href={`/pokemons/${name}`} class="rounded flex flex-col justify-center items-center p-2">
+<!-- href={`/pokemons/${name}`}  -->
+<!-- Ahora usamos el id en lugar del nombre -->
+<a href={`/pokemon/${id}`} class="rounded flex flex-col justify-center items-center p-2">
     <img src={imageUrl} alt={name} transition:name={`${name}-image`} />
     <!-- Si quisieramos usar css condidionales, podríamos usar class:list  https://docs.astro.build/en/guides/styling/#combining-classes-with-classlist -->
     <span class="capitalize text-blue-300">

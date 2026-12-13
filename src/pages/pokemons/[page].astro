@@ -1,0 +1,66 @@
+---
+import type { GetStaticPaths } from "astro";
+// Se ejecuta solo en el Momento de construcción 
+import PokemonCard from "../../components/pokemon/PokemonCard.astro";
+import type { PokemonListResponse } from "../../interfaces/pokemon-list.response";
+
+import MainLayout from "../../layouts/MainLayout.astro";
+// Definimos todas las rutas estáticas para los primeros 151 Pokémones, que responderán a /pokemons/[name]
+// Si se intenta acceder a un Pokémon fuera de los primeros 151, no se generará una página estática y devolverá un error 404.
+
+export const getStaticPaths = (async ({ paginate }) => {
+    const resp = await fetch("https://pokeapi.co/api/v2/pokemon?limit=151");
+    const { results } = (await resp.json()) as PokemonListResponse;
+
+    return paginate(results, { pageSize: 20 });
+}) satisfies GetStaticPaths;
+
+const title = "Pokémon Static | Home";
+const { page } = Astro.props;
+console.log("🚀 ~ page:", page);
+---
+
+<MainLayout title={title}>
+    <h1 class="text-3xl">Listado de Pokémons</h1>
+    <hr />
+
+    <section
+        aria-label="Listado de Pokémons"
+        class="grid grid-cols-1 sm:grid-cols-4 md:grid-cols-5 gap-4 mt-5"
+    >
+        {page.data.map(({ name, url }) => (
+            <PokemonCard name={name} url={url} />
+        ))}
+    </section>
+
+    <section class="flex mt-10 gap-2 items-center">
+        <a
+            class:list={[
+                "bg-blue-500 p-2 text-white rounded-md",
+                {
+                    "bg-gray-600 text-gray-400": !page.url.prev,
+                },
+            ]}
+            href={page.url.prev}
+        >
+            Anteriores
+        </a>
+
+        <a
+            class:list={[
+                "bg-blue-500 p-2 text-white rounded-md",
+                {
+                    "bg-gray-600 text-gray-400": !page.url.next,
+                },
+            ]}
+            href={page.url.next}
+        >
+            Siguientes
+        </a>
+
+        <div class="flex flex-1"></div>
+
+        <span class="text-xl font-bold">Página {page.currentPage}</span>
+    </section>
+</MainLayout>
+

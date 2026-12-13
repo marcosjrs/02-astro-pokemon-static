@@ -1,0 +1,41 @@
+---
+import type { GetStaticPaths } from "astro";
+import PokemonCard from "../../components/pokemon/PokemonCard.astro";
+import MainLayout from "../../layouts/MainLayout.astro";
+import type { PokemonListResponse } from "../../interfaces/pokemon-list.response";
+
+// Definimos todas las rutas estáticas para los primeros 151 Pokémones, que responderán a /pokemon/[id]
+// Si se intenta acceder a un Pokémon fuera de los primeros 151, no se generará una página estática y devolverá un error 404.
+export const getStaticPaths = (async () => {
+    const resp = await fetch("https://pokeapi.co/api/v2/pokemon?limit=151");
+    const { results } = (await resp.json()) as PokemonListResponse;
+
+    return results.map(({ name, url }) => ({  //{
+        params: { id: url.split("/").at(-2)! },          //     params: { id: '1' }, // esto será el valor de [id]
+        props: { name: name, url: url }, //     props: { name: 'bulbasaur', url: 'https://pokeapi.co/api/v2/pokemon/1/' }, // esto será pasado como props a este componente
+    }));                                    // },
+}) satisfies GetStaticPaths;
+
+const { id } = Astro.params; // se obtiene el id del Pokémon desde los parámetros de la ruta
+const { name, url } = Astro.props; // se obtiene la URL y el nombre del Pokémon desde las props
+
+const audioSrc = `https://raw.githubusercontent.com/PokeAPI/cries/main/cries/pokemon/latest/${id}.ogg`;
+---
+
+<MainLayout title={`Pokemon - #${id} ${name}`}>
+    <a href="/" class="hover:underline text-blue-500 ml-4">
+        Volver a la lista
+    </a>
+    <section class="mt-10 mx-10 flex flex-col justify-center items-center">
+        <div>
+            <h1 class="text-5xl capitalize">{name}</h1>
+        </div>
+
+        <PokemonCard name={name} url={url} />
+
+        <audio controls class="mt-5">
+            <source src={audioSrc} type="audio/ogg" />
+            El navegador no soporta el elemento de audio.
+        </audio>
+    </section>
+</MainLayout>
