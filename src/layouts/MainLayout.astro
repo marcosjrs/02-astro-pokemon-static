@@ -1,11 +1,17 @@
 ---
-
+import { siteInfo } from "../consts/site-info";
 import ClientRouter from "astro/components/ClientRouter.astro";
 import "../styles/global.css";
 interface Props{
     title: string;
+    description: string;
+	image?: string;
 }
-const { title } = Astro.props;
+const { 
+	title = siteInfo.title, 
+	description = siteInfo.description,
+	image
+} = Astro.props;
 ---
 
 <html lang="en">
@@ -15,6 +21,17 @@ const { title } = Astro.props;
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
+
+		<!-- SEO -->
+		<meta name="description" content={description} />
+		<meta property="author" content={'Marcos JRS'} />
+		<!-- OG Metatags -->
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:image" content={image} />
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content={Astro.url} />
+
 		<title>{title}</title>
 		 <ClientRouter />
 	</head>

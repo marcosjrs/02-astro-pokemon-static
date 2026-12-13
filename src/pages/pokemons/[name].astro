@@ -21,9 +21,14 @@ const { url } = Astro.props; // se obtiene la URL del Pokémon desde las props
 
 const id = url.split("/").at(-2);
 const audioSrc = `https://raw.githubusercontent.com/PokeAPI/cries/main/cries/pokemon/latest/${id}.ogg`;
+const imageSrc = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${id}.png`;
 ---
 
-<MainLayout title={`Pokemon - #${id} ${name}`}>
+<MainLayout 
+ title={`Pokémon - #${id} ${name}`}
+  description={`Información sobre el pokémon ${name}`}
+  image={imageSrc}
+>
     <a href="/" class="hover:underline text-blue-500 ml-4">
         Volver a la lista
     </a>
