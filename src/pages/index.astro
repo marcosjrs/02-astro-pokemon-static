@@ -1,6 +1,7 @@
 ---
 import type { PokemoListResponse } from "../interfaces/pokemon-list.response";
 import MainLayout from "../layouts/MainLayout.astro";
+import PokemonCard from "../components/pokemon/PokemonCard.astro";
 
 const pokemonApiUrl = "https://pokeapi.co/api/v2/pokemon";
 const resp = await fetch(pokemonApiUrl);
@@ -15,11 +16,10 @@ const title = "Pokemon Static | Home";
 
 	<section
 		aria-label="Listado de Pokémons"
+		class="grid grid-cols-1 sm:grid-cols-4 md:grid-cols-5 gap-4 mt-5"
 	>
-		<ul>
-			{pokemonData.results.map((pokemon) => (
-				<li>{pokemon.name}</li>
-			))}
-		</ul>
+		{pokemonData.results.map(({name, url}) => (
+			<PokemonCard name={name} url={url} />
+		))}
 	</section>
 </MainLayout>
