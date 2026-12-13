@@ -1,7 +1,15 @@
 # Astro Starter Kit: Minimal
 
+> Proyecto realizado con fines de aprendizaje siguiendo un curso impartido por Fernando Herrera en DevTalles.
+
+
 ```sh
 npm create astro@latest -- --template minimal
+```
+
+Para añadir TailwindCSS
+```sh
+npx astro add tailwind
 ```
 
 > 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
