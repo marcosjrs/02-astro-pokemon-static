@@ -2,6 +2,7 @@
 import type { PokemonListResponse } from "@interfaces/pokemon-list.response";
 import MainLayout from "@layouts/MainLayout.astro";
 import PokemonCard from "@components/pokemon/PokemonCard.astro";
+import Title from "@components/shared/Title.astro";
 
 const pokemonApiUrl = "https://pokeapi.co/api/v2/pokemon";
 const resp = await fetch(pokemonApiUrl);
@@ -11,7 +12,7 @@ const title = "Pokemon Static | Home";
 ---
 
 <MainLayout title={title}>
-	<h1 class="text-3xl">Lista de Pokémon</h1>
+	<Title>Listado</Title>
 	<hr />
 
 	<section

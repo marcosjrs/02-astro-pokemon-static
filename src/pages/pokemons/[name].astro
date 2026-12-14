@@ -3,6 +3,7 @@ import type { GetStaticPaths } from "astro";
 import PokemonCard from "@components/pokemon/PokemonCard.astro";
 import MainLayout from "@layouts/MainLayout.astro";
 import type { PokemonListResponse } from "../../interfaces/pokemon-list.response";
+import Title from "@components/shared/Title.astro";
 
 // Definimos todas las rutas estáticas para los primeros 151 Pokémones, que responderán a /pokemons/[name]
 // Si se intenta acceder a un Pokémon fuera de los primeros 151, no se generará una página estática y devolverá un error 404.
@@ -34,7 +35,7 @@ const imageSrc = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprit
     </a>
     <section class="mt-10 mx-10 flex flex-col justify-center items-center">
         <div>
-            <h1 class="text-5xl capitalize">{name}</h1>
+            <Title>{name}</Title>
         </div>
 
         <PokemonCard name={name} url={url} />
