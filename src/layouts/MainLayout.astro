@@ -2,6 +2,7 @@
 import { siteInfo } from "../consts/site-info";
 import ClientRouter from "astro/components/ClientRouter.astro";
 import "../styles/global.css";
+import NavBar from "@components/shared/NavBar.astro";
 interface Props{
     title: string;
     description?: string;
@@ -36,6 +37,7 @@ const {
 		 <ClientRouter />
 	</head>
 	<body class="bg-slate-800 text-slate-100 m-auto max-w-3xl">
+		<NavBar />
 		<main class="mt-10">
 			<slot />
 		</main>
