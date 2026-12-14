@@ -4,7 +4,7 @@ import ClientRouter from "astro/components/ClientRouter.astro";
 import "../styles/global.css";
 interface Props{
     title: string;
-    description: string;
+    description?: string;
 	image?: string;
 }
 const { 
@@ -35,7 +35,9 @@ const {
 		<title>{title}</title>
 		 <ClientRouter />
 	</head>
-	<body class="bg-slate-800 text-slate-100 m-auto max-w-3xl p-5">
-		<slot />
+	<body class="bg-slate-800 text-slate-100 m-auto max-w-3xl">
+		<main class="mt-10">
+			<slot />
+		</main>
 	</body>
 </html>
