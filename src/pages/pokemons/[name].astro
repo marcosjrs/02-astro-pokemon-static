@@ -38,19 +38,21 @@ const counterValue = 10;
         Volver a la lista
     </a>
     <section class="mt-10 mx-10 flex flex-col justify-center items-center">
-        <div>
-            <Title>{name}</Title>
+        <div class="flex items-center">
+            <div>
+                <Title>{name}</Title>
+            </div>
+    
+            <button
+                id="btn-favorite"
+                class="hover:animate-pulse ml-4"
+                data-name={name}
+                data-id={id}
+            >
+                <Icon data-outline name="heart-outline" size={50} />
+                <Icon data-full class="hidden" name="heart-full" size={50} />
+            </button>
         </div>
-
-        <button
-            id="btn-favorite"
-            class="hover:animate-pulse ml-4"
-            data-name={name}
-            data-id={id}
-        >
-            <Icon data-outline name="heart-outline" size={50} />
-            <Icon data-full class="hidden" name="heart-full" size={50} />
-        </button>
 
         <PokemonCard name={name} url={url} />
 
