@@ -5,6 +5,7 @@ import MainLayout from "@layouts/MainLayout.astro";
 import type { PokemonListResponse } from "../../interfaces/pokemon-list.response";
 import Title from "@components/shared/Title.astro";
 import { Icon } from "astro-icon/components";
+import { Counter } from "@components/Counter";
 
 // Definimos todas las rutas estáticas para los primeros 151 Pokémones, que responderán a /pokemons/[name]
 // Si se intenta acceder a un Pokémon fuera de los primeros 151, no se generará una página estática y devolverá un error 404.
@@ -25,6 +26,7 @@ const { url } = Astro.props; // se obtiene la URL del Pokémon desde las props
 const id = url.split("/").at(-2);
 const audioSrc = `https://raw.githubusercontent.com/PokeAPI/cries/main/cries/pokemon/latest/${id}.ogg`;
 const imageSrc = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${id}.png`;
+const counterValue = 10;
 ---
 
 <MainLayout
@@ -57,6 +59,15 @@ const imageSrc = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprit
             El navegador no soporta el elemento de audio.
         </audio>
     </section>
+    <h2 class="mt-12 text-lg font-semibold">
+        Este valor del contador persistirá, por ejemplo si vas a Favoritos y luego regresas a esta página.
+    </h2>
+    <Counter  
+        initValue={counterValue} 
+        client:only="solid-js" 
+        transition:persist="counter"
+        transition:persist-props
+    />
 </MainLayout>
 
 <script>

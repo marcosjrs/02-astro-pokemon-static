@@ -1,0 +1,23 @@
+---
+import { FavoritePokemons } from '@components/pokemon/FavoritePokemons';
+import {Counter}  from '@components/Counter';
+import Title from '@components/shared/Title.astro';
+import MainLayout from '@layouts/MainLayout.astro';
+
+const counterValue = 10;
+---
+
+<MainLayout title="Favoritos">
+  <Title>Favoritos</Title>
+
+  <FavoritePokemons client:only="solid-js" />
+      <h2 class="mt-12 text-lg font-semibold">
+        Este valor del contador persistirá, por ejemplo si pulsas en el pokemon para ir a su página de detalle, y luego regresas a esta página.
+    </h2>
+  <Counter  
+    initValue={counterValue} 
+    client:only="solid-js" 
+    transition:persist="counter"
+    transition:persist-props
+  />
+</MainLayout>
